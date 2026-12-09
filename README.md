@@ -1,6 +1,8 @@
-# Agente-RAG
+# 📚 Agente-RAG — agente RAG multicanal em n8n, de documentos no Google Drive a respostas contextuais no Telegram
 
-### Agente RAG Multicanal · n8n · Telegram · Google Drive · Supabase · IA Generativa
+### n8n · OpenAI (GPT-4o-mini, Embeddings, Whisper) · Supabase Vector Store · Telegram · Google Drive · Google Calendar
+
+![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -14,7 +16,7 @@ A arquitetura foi desenvolvida para investigar como workflows em n8n podem evolu
 
 ---
 
-## Sobre o Projeto
+## Descrição / Contexto
 
 O **Agente-RAG** implementa um agente baseado em **Retrieval-Augmented Generation (RAG)** utilizando n8n como camada de orquestração, Google Drive como fonte documental, Supabase como armazenamento vetorial e Telegram como canal de interação.
 
@@ -42,7 +44,7 @@ Resposta contextual
 
 ---
 
-## Objetivo
+## 🎯 Objetivo
 
 O projeto foi desenvolvido para investigar aplicações de:
 
@@ -59,9 +61,9 @@ O projeto foi desenvolvido para investigar aplicações de:
 
 ---
 
-## Funcionalidades
+## ⚙️ Funcionalidades
 
-### 1. Ingestão e Indexação de Documentos
+#### 1. Ingestão e Indexação de Documentos
 
 O workflow monitora uma pasta do **Google Drive** para identificar arquivos novos ou atualizados.
 
@@ -83,7 +85,7 @@ Geração de embeddings
 Supabase Vector Store
 ```
 
-### Recursos
+#### Recursos
 
 - Monitoramento de arquivos;
 - Atualização de documentos;
@@ -98,7 +100,7 @@ O objetivo é manter a base documental atualizada e disponível para recuperaç�
 
 ---
 
-### 2. Agente de IA com RAG
+#### 2. Agente de IA com RAG
 
 O agente utiliza **GPT-4o-mini** integrado ao Supabase Vector Store.
 
@@ -134,15 +136,15 @@ O agente pode ser acessado por:
 
 ---
 
-### 3. Interação Multicanal no Telegram
+#### 3. Interação Multicanal no Telegram
 
 O bot suporta diferentes formatos de entrada.
 
-#### Texto
+##### Texto
 
 Consulta diretamente o agente RAG.
 
-#### Áudio
+##### Áudio
 
 ```text
 Áudio
@@ -156,7 +158,7 @@ RAG Agent
 Resposta
 ```
 
-#### Imagem
+##### Imagem
 
 ```text
 Imagem
@@ -170,13 +172,13 @@ Agente
 Resposta
 ```
 
-#### Fallback
+##### Fallback
 
 Mensagens não reconhecidas recebem uma resposta apropriada ao contexto do workflow.
 
 ---
 
-### 4. Memória Conversacional
+#### 4. Memória Conversacional
 
 O agente utiliza memória para manter o contexto das interações realizadas durante a conversa.
 
@@ -196,11 +198,11 @@ Resposta
 
 ---
 
-### 5. Integração com Google Calendar
+#### 5. Integração com Google Calendar
 
 Além da recuperação de conhecimento, o agente pode executar operações relacionadas à agenda.
 
-### Operações disponíveis
+#### Operações disponíveis
 
 - Buscar compromissos;
 - Verificar disponibilidade;
@@ -239,7 +241,7 @@ Quando faltam informações, o agente pode solicitar dados como:
 
 ---
 
-# Arquitetura
+## 🏗️ Arquitetura
 
 ```text
                         ┌───────────────────┐
@@ -280,7 +282,7 @@ Quando faltam informações, o agente pode solicitar dados como:
 
 ---
 
-# Fluxo Geral
+## ⚙️ Funcionamento — Fluxo Geral
 
 ```text
 1. Documento é criado ou atualizado no Google Drive
@@ -312,7 +314,7 @@ Quando faltam informações, o agente pode solicitar dados como:
 
 ---
 
-# Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
 | Categoria | Tecnologias |
 |---|---|
@@ -329,7 +331,7 @@ Quando faltam informações, o agente pode solicitar dados como:
 
 ---
 
-# Arquitetura RAG
+## Arquitetura RAG
 
 O pipeline segue a estrutura clássica de Retrieval-Augmented Generation:
 
@@ -355,7 +357,7 @@ A diferença é que o fluxo utiliza o **n8n como camada de orquestração**, con
 
 ---
 
-# Integração com Google Drive
+## Integração com Google Drive
 
 O Google Drive atua como fonte documental do sistema.
 
@@ -372,7 +374,7 @@ Isso permite utilizar uma coleção documental dinâmica como fonte de conhecime
 
 ---
 
-# Integração com Supabase
+## Integração com Supabase
 
 O Supabase atua como camada de armazenamento vetorial.
 
@@ -397,7 +399,7 @@ Context
 
 ---
 
-# Integração com Telegram
+## Integração com Telegram
 
 O Telegram funciona como principal interface conversacional.
 
@@ -412,13 +414,13 @@ O agente suporta:
 
 ---
 
-# Casos de Uso
+## 🚀 Aplicações — Casos de Uso
 
-### FAQ Inteligente
+#### FAQ Inteligente
 
 Criar uma base de perguntas e respostas utilizando documentos armazenados no Google Drive.
 
-### Consulta Documental
+#### Consulta Documental
 
 Permitir consultas sobre:
 
@@ -428,7 +430,7 @@ Permitir consultas sobre:
 - Procedimentos;
 - Materiais internos.
 
-### Assistente Multimodal
+#### Assistente Multimodal
 
 Permitir que usuários enviem:
 
@@ -436,15 +438,15 @@ Permitir que usuários enviem:
 - Áudio;
 - Imagens.
 
-### Agendamento Inteligente
+#### Agendamento Inteligente
 
 Permitir criar e consultar compromissos pelo Telegram.
 
-### Knowledge Assistant
+#### Knowledge Assistant
 
 Utilizar documentos como fonte de conhecimento para um agente conversacional.
 
-### SaaS
+#### SaaS
 
 A arquitetura pode servir como base experimental para produtos SaaS de:
 
@@ -457,7 +459,7 @@ A arquitetura pode servir como base experimental para produtos SaaS de:
 
 ---
 
-# Pesquisa em n8n, RAG e SaaS
+## 🔬 Linha de Pesquisa — n8n, RAG e SaaS
 
 Este projeto faz parte da mesma linha de **Pesquisa e Desenvolvimento em automação inteligente** utilizada em outros experimentos com n8n.
 
@@ -485,7 +487,7 @@ O projeto explora especialmente como o n8n pode funcionar como uma camada de **o
 
 ---
 
-# O que este projeto demonstra
+## O que este projeto demonstra
 
 - Implementação de RAG;
 - Engenharia de workflows com n8n;
@@ -508,20 +510,20 @@ O projeto explora especialmente como o n8n pode funcionar como uma camada de **o
 
 ---
 
-# Como Executar
+## ▶️ Como rodar localmente
 
-## 1. Clonar o repositório
+### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/seu-repo.git
-cd seu-repo
+git clone https://github.com/Yuri-Fernando/Agente-RAG.git
+cd Agente-RAG
 ```
 
-## 2. Configurar o n8n
+### 2. Configurar o n8n
 
 Disponibilize uma instância do n8n e configure as credenciais necessárias.
 
-## 3. Configurar integrações
+### 3. Configurar integrações
 
 Configure:
 
@@ -531,7 +533,7 @@ Configure:
 - OpenAI;
 - Telegram Bot.
 
-## 4. Importar o workflow
+### 4. Importar o workflow
 
 Importe o arquivo:
 
@@ -539,19 +541,19 @@ Importe o arquivo:
 AGENTE_RAG.json
 ```
 
-para o n8n.
+para o n8n ([`AGENTE_RAG.json`](AGENTE_RAG.json)).
 
-## 5. Configurar credenciais
+### 5. Configurar credenciais
 
 Associe as credenciais aos respectivos nodes do workflow.
 
-## 6. Ativar o workflow
+### 6. Ativar o workflow
 
 Após a configuração das integrações, ative o workflow e utilize o Telegram para interagir com o agente.
 
 ---
 
-# Segurança e Configuração
+## 🔐 Segurança e Configuração
 
 Nunca publique:
 
@@ -566,7 +568,27 @@ Utilize variáveis de ambiente e as credenciais internas do n8n.
 
 ---
 
-# Limitações
+## 📁 Estrutura do repositório
+
+```text
+Agente-RAG/
+├── AGENTE_RAG.json             # workflow exportado do n8n (ingestão, agente RAG, Telegram, Calendar)
+├── PROMPT AGENTE TELEGRAM.rtf  # prompt do agente usado no Telegram
+├── Planilha clientes.xlsx      # planilha de exemplo usada nos testes do workflow
+├── Reuniões com clientes.docx  # documento de exemplo para a base documental
+└── README.md
+```
+
+| Arquivo | Conteúdo |
+|---|---|
+| [`AGENTE_RAG.json`](AGENTE_RAG.json) | workflow do n8n para importar |
+| [`PROMPT AGENTE TELEGRAM.rtf`](PROMPT%20AGENTE%20TELEGRAM.rtf) | prompt do agente |
+| [`Planilha clientes.xlsx`](Planilha%20clientes.xlsx) | dados de exemplo |
+| [`Reuniões com clientes.docx`](Reuni%C3%B5es%20com%20clientes.docx) | documento de exemplo |
+
+---
+
+## ⚠️ Limitações
 
 - O sistema depende dos serviços externos utilizados;
 - A qualidade do RAG depende da qualidade e atualização dos documentos;
@@ -578,7 +600,13 @@ Utilize variáveis de ambiente e as credenciais internas do n8n.
 
 ---
 
-# Melhorias Futuras
+## 🗺️ Roadmap
+
+**F0 — Workflow RAG multimodal** ✅ Concluída — ingestão do Google Drive, Supabase Vector Store, agente GPT-4o-mini, Telegram (texto, áudio, imagem) e Google Calendar em `AGENTE_RAG.json`.
+
+**F1 — Melhorias futuras** ⏳ Planejada — itens abaixo, nenhum implementado nesta versão.
+
+### 🔮 Melhorias Futuras
 
 - Interface web própria;
 - Multi-tenant;
@@ -602,7 +630,7 @@ Utilize variáveis de ambiente e as credenciais internas do n8n.
 
 ---
 
-# Status Final
+## Status
 
 🔵 **Pesquisa / P&D — Projeto experimental de pesquisa aplicada**
 
@@ -612,16 +640,17 @@ Ele faz parte de uma linha contínua de pesquisa aplicada em **n8n, Agentic AI, 
 
 ---
 
-# Licença
-
-MIT License.
-
----
-
-# Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Generative AI · Agentic AI · Intelligent Automation · n8n · RAG · SaaS
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor. (A versão anterior deste README citava "MIT License", mas não há arquivo `LICENSE` no repositório.)
