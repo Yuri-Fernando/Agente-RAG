@@ -2,7 +2,7 @@
 
 ### n8n · OpenAI (GPT-4o-mini, Embeddings, Whisper) · Supabase Vector Store · Telegram · Google Drive · Google Calendar
 
-![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
+![plataforma](https://img.shields.io/badge/plataforma-n8n-4a5563) ![license](https://img.shields.io/badge/license-MIT-4a5563)
 
 ## Status
 
@@ -653,4 +653,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor. (A versão anterior deste README citava "MIT License", mas não há arquivo `LICENSE` no repositório.)
+MIT — ver [LICENSE](LICENSE).
