@@ -24,22 +24,17 @@ O sistema também integra OpenAI para geração de embeddings, processamento de 
 
 Além das consultas sobre documentos, o agente possui integração com **Google Calendar**, permitindo consultar disponibilidade e gerenciar eventos por meio de conversação.
 
-```text
-Google Drive
-     ↓
-Ingestão
-     ↓
-Extração de conteúdo
-     ↓
-Embeddings
-     ↓
-Supabase Vector Store
-     ↓
-RAG Agent
-     ↓
-Telegram / API / Chat
-     ↓
-Resposta contextual
+```mermaid
+flowchart TB
+    n1["Google Drive"]
+    n2["Ingestão"]
+    n3["Extração de conteúdo"]
+    n4["Embeddings"]
+    n5["Supabase Vector Store"]
+    n6["RAG Agent"]
+    n7["Telegram / API / Chat"]
+    n8["Resposta contextual"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
 ```
 
 ---
@@ -69,20 +64,16 @@ O workflow monitora uma pasta do **Google Drive** para identificar arquivos novo
 
 Processo:
 
-```text
-Google Drive
-     ↓
-Detectar novo / atualizado
-     ↓
-Remover versão anterior
-     ↓
-Download
-     ↓
-Extração do conteúdo
-     ↓
-Geração de embeddings
-     ↓
-Supabase Vector Store
+```mermaid
+flowchart TB
+    n1["Google Drive"]
+    n2["Detectar novo / atualizado"]
+    n3["Remover versão anterior"]
+    n4["Download"]
+    n5["Extração do conteúdo"]
+    n6["Geração de embeddings"]
+    n7["Supabase Vector Store"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 #### Recursos
@@ -112,20 +103,16 @@ O fluxo combina:
 - Contexto dos documentos;
 - Geração de respostas.
 
-```text
-Pergunta
-   ↓
-Retriever
-   ↓
-Supabase Vector Store
-   ↓
-Documentos relevantes
-   ↓
-Contexto
-   ↓
-GPT-4o-mini
-   ↓
-Resposta
+```mermaid
+flowchart TB
+    n1["Pergunta"]
+    n2["Retriever"]
+    n3["Supabase Vector Store"]
+    n4["Documentos relevantes"]
+    n5["Contexto"]
+    n6["GPT-4o-mini"]
+    n7["Resposta"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 O agente pode ser acessado por:
@@ -146,30 +133,26 @@ Consulta diretamente o agente RAG.
 
 ##### Áudio
 
-```text
-Áudio
-  ↓
-OpenAI Whisper
-  ↓
-Transcrição
-  ↓
-RAG Agent
-  ↓
-Resposta
+```mermaid
+flowchart LR
+    n1["Áudio"]
+    n2["OpenAI Whisper"]
+    n3["Transcrição"]
+    n4["RAG Agent"]
+    n5["Resposta"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 ##### Imagem
 
-```text
-Imagem
-  ↓
-GPT-4o-mini Vision
-  ↓
-Análise
-  ↓
-Agente
-  ↓
-Resposta
+```mermaid
+flowchart LR
+    n1["Imagem"]
+    n2["GPT-4o-mini Vision"]
+    n3["Análise"]
+    n4["Agente"]
+    n5["Resposta"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 ##### Fallback
@@ -184,16 +167,14 @@ O agente utiliza memória para manter o contexto das interações realizadas dur
 
 A memória permite que perguntas relacionadas possam ser interpretadas considerando o histórico anterior.
 
-```text
-Mensagem Atual
-      ↓
-Memória
-      ↓
-Contexto da Conversa
-      ↓
-RAG
-      ↓
-Resposta
+```mermaid
+flowchart LR
+    n1["Mensagem Atual"]
+    n2["Memória"]
+    n3["Contexto da Conversa"]
+    n4["RAG"]
+    n5["Resposta"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 ---
@@ -213,23 +194,16 @@ Além da recuperação de conhecimento, o agente pode executar operações relac
 
 Exemplo de fluxo:
 
-```text
-Usuário:
-"Agende uma reunião amanhã às 15h"
-
-        ↓
-
-Agente
-        ↓
-Verifica informações
-        ↓
-Google Calendar
-        ↓
-Verifica disponibilidade
-        ↓
-Cria evento
-        ↓
-Confirmação pelo Telegram
+```mermaid
+flowchart TB
+    n1["Usuário:<br/>'Agende uma reunião amanhã às 15h'"]
+    n2["Agente"]
+    n3["Verifica informações"]
+    n4["Google Calendar"]
+    n5["Verifica disponibilidade"]
+    n6["Cria evento"]
+    n7["Confirmação pelo Telegram"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 Quando faltam informações, o agente pode solicitar dados como:
@@ -243,73 +217,42 @@ Quando faltam informações, o agente pode solicitar dados como:
 
 ## 🏗️ Arquitetura
 
-```text
-                        ┌───────────────────┐
-                        │    Google Drive   │
-                        │  Document Sources │
-                        └─────────┬─────────┘
-                                  │
-                                  ▼
-                        ┌───────────────────┐
-                        │       n8n         │
-                        │   Ingestion Flow  │
-                        └─────────┬─────────┘
-                                  │
-                                  ▼
-                        ┌───────────────────┐
-                        │ Embeddings OpenAI │
-                        └─────────┬─────────┘
-                                  │
-                                  ▼
-                        ┌───────────────────┐
-                        │ Supabase Vector   │
-                        │      Store        │
-                        └─────────┬─────────┘
-                                  │
-                                  ▼
-                        ┌───────────────────┐
-                        │    RAG Agent      │
-                        │   GPT-4o-mini     │
-                        └─────────┬─────────┘
-                                  │
-                 ┌────────────────┼────────────────┐
-                 ▼                ▼                ▼
-          ┌─────────────┐  ┌─────────────┐  ┌──────────────┐
-          │  Telegram   │  │ Webhook/API │  │ Google       │
-          │   Channel   │  │             │  │ Calendar     │
-          └─────────────┘  └─────────────┘  └──────────────┘
+```mermaid
+flowchart TB
+    drive["Google Drive<br/>Document Sources"] --> n8n["n8n<br/>Ingestion Flow"]
+    n8n --> emb["Embeddings OpenAI"]
+    emb --> vs["Supabase Vector Store"]
+    vs --> agent["RAG Agent<br/>GPT-4o-mini"]
+    subgraph canais["Canais e ferramentas"]
+        tg["Telegram Channel"]
+        api["Webhook / API"]
+        cal["Google Calendar"]
+    end
+    agent --> tg
+    agent --> api
+    agent --> cal
 ```
 
 ---
 
 ## ⚙️ Funcionamento — Fluxo Geral
 
-```text
-1. Documento é criado ou atualizado no Google Drive
-        ↓
-2. n8n detecta a alteração
-        ↓
-3. Documento é baixado
-        ↓
-4. Conteúdo é extraído
-        ↓
-5. Embeddings são gerados
-        ↓
-6. Vetores são armazenados no Supabase
-        ↓
-7. Usuário envia mensagem
-        ↓
-8. Telegram / API recebe a solicitação
-        ↓
-9. Agente interpreta a entrada
-        ↓
-10. Busca semântica recupera documentos relevantes
-        ↓
-11. GPT-4o-mini gera a resposta
-        ↓
-12. Quando necessário, Google Calendar executa ações
-        ↓
-13. Resposta retorna ao usuário
+```mermaid
+flowchart TB
+    n1["1. Documento é criado ou atualizado no Google Drive"]
+    n2["2. n8n detecta a alteração"]
+    n3["3. Documento é baixado"]
+    n4["4. Conteúdo é extraído"]
+    n5["5. Embeddings são gerados"]
+    n6["6. Vetores são armazenados no Supabase"]
+    n7["7. Usuário envia mensagem"]
+    n8["8. Telegram / API recebe a solicitação"]
+    n9["9. Agente interpreta a entrada"]
+    n10["10. Busca semântica recupera documentos relevantes"]
+    n11["11. GPT-4o-mini gera a resposta"]
+    n12["12. Quando necessário, Google Calendar executa ações"]
+    n13["13. Resposta retorna ao usuário"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9 --> n10 --> n11 --> n12 --> n13
 ```
 
 ---
@@ -335,22 +278,17 @@ Quando faltam informações, o agente pode solicitar dados como:
 
 O pipeline segue a estrutura clássica de Retrieval-Augmented Generation:
 
-```text
-Documents
-    ↓
-Chunking / Processing
-    ↓
-Embeddings
-    ↓
-Vector Store
-    ↓
-Semantic Retrieval
-    ↓
-Relevant Context
-    ↓
-LLM
-    ↓
-Generated Answer
+```mermaid
+flowchart TB
+    n1["Documents"]
+    n2["Chunking / Processing"]
+    n3["Embeddings"]
+    n4["Vector Store"]
+    n5["Semantic Retrieval"]
+    n6["Relevant Context"]
+    n7["LLM"]
+    n8["Generated Answer"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8
 ```
 
 A diferença é que o fluxo utiliza o **n8n como camada de orquestração**, conectando as etapas de ingestão, armazenamento, recuperação e interação.
@@ -385,16 +323,14 @@ Responsabilidades:
 - Busca semântica;
 - Manutenção da base de conhecimento.
 
-```text
-Documento
-   ↓
-Embedding
-   ↓
-Supabase
-   ↓
-Semantic Search
-   ↓
-Context
+```mermaid
+flowchart LR
+    n1["Documento"]
+    n2["Embedding"]
+    n3["Supabase"]
+    n4["Semantic Search"]
+    n5["Context"]
+    n1 --> n2 --> n3 --> n4 --> n5
 ```
 
 ---
